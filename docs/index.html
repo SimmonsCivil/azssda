@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search the daily azSSDA snapshot of NSW Planning Portal major projects.">
+  <title>azSSDA — NSW Major Projects</title>
+  <link rel="icon" href="ssda.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="container top-inner">
+      <a class="brand" href="./"><img src="ssda.png" width="30" height="30" alt="">azSSDA</a>
+      <a class="source-link" href="https://www.planningportal.nsw.gov.au/major-projects/projects">NSW Planning Portal <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="container">
+    <div class="intro">
+      <h1>NSW Major Projects</h1>
+      <p id="snapshot" role="status">Loading project listings…</p>
+    </div>
+
+    <section class="directory" aria-label="Project directory">
+      <form id="filters" aria-label="Filter projects">
+        <label class="search">Search projects
+          <input id="query" type="search" placeholder="Project name, application number or address" disabled>
+        </label>
+        <label>Status
+          <select id="status" disabled><option value="">All statuses</option></select>
+        </label>
+        <label>Local council
+          <select id="council" disabled><option value="">All councils</option></select>
+        </label>
+        <label>Assessment type
+          <select id="type" disabled><option value="">All assessment types</option></select>
+        </label>
+      </form>
+
+      <div class="toolbar">
+        <p id="count" role="status"></p>
+        <div class="toolbar-controls">
+          <button id="reset" type="button" hidden>Clear filters</button>
+          <label for="sort">Sort</label>
+          <select id="sort" disabled>
+            <option value="portal">Portal order</option>
+            <option value="title">Project name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">NSW Planning Portal project listings</caption>
+          <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Local council</th><th scope="col">Assessment type</th></tr></thead>
+          <tbody id="projects"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>No projects match these filters.</p>
+      </div>
+      <nav class="pagination" id="pagination" aria-label="Results pages" hidden>
+        <button id="prev" type="button">Previous</button>
+        <span id="page" aria-live="polite"></span>
+        <button id="next" type="button">Next</button>
+      </nav>
+    </section>
+    <noscript><p>Enable JavaScript to browse this snapshot, or use the NSW Planning Portal link above.</p></noscript>
+  </main>
+</body>
+</html>

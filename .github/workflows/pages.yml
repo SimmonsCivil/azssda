@@ -1,0 +1,60 @@
+name: Refresh and deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'scripts/**', '.github/workflows/pages.yml']
+  schedule:
+    - cron: '17 17 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Refresh the full index
+        if: github.event_name != 'push'
+        run: python3 scripts/refresh.py
+      - name: Check publishable files
+        run: |
+          test -s docs/index.html
+          python3 -m json.tool docs/data/projects.json >/dev/null
+      - name: Commit the refreshed snapshot
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/data/projects.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh NSW Planning Portal snapshot'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish static site
+        id: deployment
+        uses: actions/deploy-pages@v4
