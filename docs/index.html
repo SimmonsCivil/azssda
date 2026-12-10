@@ -10,64 +10,56 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <div class="container top-inner">
-      <a class="brand" href="./"><img src="ssda.png" width="30" height="30" alt="">azSSDA</a>
-      <a class="source-link" href="https://www.planningportal.nsw.gov.au/major-projects/projects">NSW Planning Portal <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-  <main class="container">
-    <div class="intro">
-      <h1>NSW Major Projects</h1>
+  <div class="toolbar">
+    <header class="top">
+      <a class="brand" href="./" aria-label="azSSDA home">az</a>
+      <nav class="views" aria-label="Project views">
+        <button type="button" data-view="home" aria-current="page">Home</button>
+        <button type="button" data-view="search">Search</button>
+        <button type="button" data-view="map">Map</button>
+      </nav>
       <p id="snapshot" role="status">Loading project listings…</p>
-    </div>
-
-    <section class="directory" aria-label="Project directory">
-      <form id="filters" aria-label="Filter projects">
-        <div class="filter search">
-          <label for="query">Search projects</label>
-          <input id="query" type="search" placeholder="Project name, application number or address" disabled>
-        </div>
-        <div class="filter">
-          <label for="status">Status</label>
-          <select id="status" disabled><option value="">All statuses</option></select>
-        </div>
-        <div class="filter">
-          <label for="council">Local council</label>
-          <select id="council" disabled><option value="">All councils</option></select>
-        </div>
-        <div class="filter">
-          <label for="type">Assessment type</label>
-          <select id="type" disabled><option value="">All assessment types</option></select>
-        </div>
-      </form>
-
-      <div class="toolbar">
+      <a class="source-link" href="https://www.planningportal.nsw.gov.au/major-projects/projects" target="_blank" rel="noopener noreferrer">NSW Planning Portal <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="filters" aria-label="Filter projects">
+      <div class="filters-primary">
+        <div class="stage-filter" id="stages" role="group" aria-label="Planning stages"></div>
+        <select id="council" aria-label="Local council" disabled><option value="">All NSW</option></select>
+        <select id="sort" aria-label="Sort" disabled>
+          <option value="featured">Featured projects</option>
+          <option value="portal">Portal order</option>
+          <option value="title">Project name A–Z</option>
+        </select>
+        <label class="check"><input id="documents" type="checkbox" disabled> has documents</label>
+        <label class="check"><input id="mods" type="checkbox" disabled> show MODs</label>
         <p id="count" role="status"></p>
-        <div class="toolbar-controls">
-          <button id="reset" type="button" hidden>Clear filters</button>
-          <label for="sort">Sort</label>
-          <select id="sort" disabled>
-            <option value="portal">Portal order</option>
-            <option value="title">Project name A–Z</option>
-          </select>
-        </div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">NSW Planning Portal project listings</caption>
-          <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Local council</th><th scope="col">Assessment type</th></tr></thead>
-          <tbody id="projects"></tbody>
-        </table>
-        <p class="empty" id="empty" hidden>No projects match these filters.</p>
-      </div>
+      <form id="search" class="search" aria-label="Search and filters" hidden>
+        <label class="sr-only" for="query">Search projects</label>
+        <input id="query" type="search" placeholder="Project name, application number or address" disabled>
+        <select id="status" aria-label="Status" disabled><option value="">All statuses</option></select>
+        <select id="type" aria-label="Assessment type" disabled><option value="">All assessment types</option></select>
+        <button id="clear-filters" type="button">Clear filters</button>
+      </form>
+    </section>
+  </div>
+  <main>
+    <h1 class="sr-only">NSW Major Projects</h1>
+    <div id="project-view">
+      <div class="project-grid" id="projects" aria-label="Projects"></div>
+      <p class="empty" id="empty" hidden>No projects match these filters.</p>
       <nav class="pagination" id="pagination" aria-label="Results pages" hidden>
         <button id="prev" type="button">Previous</button>
         <span id="page" aria-live="polite"></span>
         <button id="next" type="button">Next</button>
       </nav>
+      <p class="map-credit"><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener noreferrer">Aerial imagery © Esri and its imagery contributors</a></p>
+    </div>
+    <section id="map-view" aria-label="Project map" hidden>
+      <p id="map-status" role="status">Loading map…</p>
+      <div id="map"></div>
     </section>
-    <noscript><p>Enable JavaScript to browse this snapshot, or use the NSW Planning Portal link above.</p></noscript>
+    <noscript><p class="empty">Enable JavaScript to browse this snapshot, or use the NSW Planning Portal link above.</p></noscript>
   </main>
 </body>
 </html>

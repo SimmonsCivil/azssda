@@ -25,19 +25,23 @@ jobs:
           ref: main
       - name: Refresh the full index
         if: github.event_name != 'push'
-        run: python3 scripts/refresh.py
+        run: |
+          python3 scripts/refresh.py
+          python3 scripts/project_details.py
       - name: Check publishable files
         run: |
           test -s docs/index.html
           python3 -m json.tool docs/data/projects.json >/dev/null
+          python3 -m json.tool docs/data/details.json >/dev/null
       - name: Commit the refreshed snapshot
         if: github.event_name != 'push'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- docs/data/projects.json
+          git add -- docs/data/projects.json docs/data/details.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh NSW Planning Portal snapshot'
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v4
