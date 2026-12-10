@@ -31,7 +31,7 @@ p { margin: 0; }
 #snapshot { color: var(--muted); }
 .directory { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 form { display: grid; grid-template-columns: minmax(0, 1.65fr) repeat(3, minmax(0, 1fr)); gap: 12px; padding: 18px; }
-form label { display: grid; gap: 6px; min-width: 0; font-size: .84rem; font-weight: 650; }
+.filter { display: grid; gap: 6px; min-width: 0; font-size: .84rem; font-weight: 650; }
 input, select, button {
   padding: 8px 10px;
   border: 1px solid #bacbbf;
@@ -75,7 +75,7 @@ tbody tr:hover { background: #f8fbf8; }
   .container { width: calc(100% - 28px); }
   main { padding-block: 24px 32px; }
   form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
-  form label:last-child { grid-column: 1 / -1; }
+  .filter:last-child { grid-column: 1 / -1; }
   .toolbar { align-items: flex-start; flex-wrap: wrap; padding-inline: 14px; }
   .toolbar-controls { justify-content: flex-start; }
   .table-wrap { overflow: auto; }

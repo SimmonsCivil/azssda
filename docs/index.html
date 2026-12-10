@@ -24,18 +24,22 @@
 
     <section class="directory" aria-label="Project directory">
       <form id="filters" aria-label="Filter projects">
-        <label class="search">Search projects
+        <div class="filter search">
+          <label for="query">Search projects</label>
           <input id="query" type="search" placeholder="Project name, application number or address" disabled>
-        </label>
-        <label>Status
+        </div>
+        <div class="filter">
+          <label for="status">Status</label>
           <select id="status" disabled><option value="">All statuses</option></select>
-        </label>
-        <label>Local council
+        </div>
+        <div class="filter">
+          <label for="council">Local council</label>
           <select id="council" disabled><option value="">All councils</option></select>
-        </label>
-        <label>Assessment type
+        </div>
+        <div class="filter">
+          <label for="type">Assessment type</label>
           <select id="type" disabled><option value="">All assessment types</option></select>
-        </label>
+        </div>
       </form>
 
       <div class="toolbar">
